@@ -79,6 +79,7 @@ const pages = walk(site)
       canonical: canonical && stripSlash(canonical),
       robots: metaOf(head, "name", "robots") || "",
       title: titleOf(head),
+      description: metaOf(head, "name", "description"),
     };
   });
 const byRel = new Map(pages.map((p) => [p.rel, p]));
@@ -152,6 +153,18 @@ for (const p of pages) {
 }
 for (const [k, files] of titleSeen) {
   if (files.length > 1) fail("duplicate-title", files.join(", "), `${files.length} indexable pages in locale "${k.split("\u0000")[0]}" share <title> "${k.split("\u0000")[1]}"`);
+}
+
+// 2b. Meta description at most 160 characters (Google truncates snippets there),
+//     counted in code points so CJK and Arabic text is held to the same limit.
+//     Same scope as the title guard: indexable, self-canonical pages only.
+const MAX_DESCRIPTION = 160;
+for (const p of pages) {
+  if (p.rel === "404.html" || isNoindex(p) || p.description === undefined) continue;
+  if (p.canonical && p.canonical !== selfUrl(p)) continue;
+  const desc = decode(p.description).replace(/\s+/g, " ").trim();
+  const len = [...desc].length;
+  if (len > MAX_DESCRIPTION) fail("description-length", p.rel, `meta description is ${len} characters (max ${MAX_DESCRIPTION}): "${desc}"`);
 }
 
 // 3. Every sitemap <url> has a real lastmod, and nobody falls back to file mtime.
