@@ -271,3 +271,55 @@ await worker.fetch(new Request('https://llmcfo.com/research/json', {
 assert.equal(referralPoints.length, 1, 'non-HTML responses are not counted as visits');
 console.log('✅ Referral logging: redirect chain counted once on final 200 only');
 
+
+// Edge crawl behavior: negotiated Markdown must honor an explicit HTML preference,
+// retain crawl/routing metadata, and never turn the reserved 404 into a 200.
+const edgeEnv = {
+	ASSETS: {
+		fetch: async (request) => new Response(request.method === 'HEAD' ? null : '<html><title>Edge fixture</title><main><p>Document</p></main></html>', {
+			headers: {
+				'Content-Type': 'text/html; charset=utf-8',
+				'Content-Length': '67',
+				'ETag': '"html-only"',
+				'X-Robots-Tag': 'noindex',
+				'Link': '</sitemap.xml>; rel="sitemap"',
+			},
+		}),
+	},
+};
+const probe = (path, headers, method = 'GET') => worker.fetch(new Request('https://llmcfo.com' + path, { method, headers }), edgeEnv);
+for (const accept of [
+	'text/markdown;q=0, text/html',
+	'text/markdown;q=0.2, text/html;q=0.9',
+	'text/markdown;q=no, */*',
+	'application/example; value=text/markdown',
+]) {
+	const response = await probe('/research', { Accept: accept });
+	assert.match(response.headers.get('Content-Type'), /^text\/html/, accept);
+	assert.match(response.headers.get('Vary'), /Accept/i);
+}
+const markdownResponse = await probe('/', {
+	Accept: 'text/html;q=0.4, TEXT/MARKDOWN; q=0.9',
+	'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) Chrome/120.0 Safari/537.36',
+});
+assert.match(markdownResponse.headers.get('Content-Type'), /^text\/markdown/);
+assert.match(await markdownResponse.text(), /Document/);
+assert.match(markdownResponse.headers.get('Vary'), /Cookie/i);
+assert.match(markdownResponse.headers.get('Vary'), /Accept/i);
+assert.match(markdownResponse.headers.get('Set-Cookie'), /ab_test=(control|v2)/);
+assert.equal(markdownResponse.headers.get('X-Robots-Tag'), 'noindex');
+assert.match(markdownResponse.headers.get('Link'), /sitemap/);
+assert.equal(markdownResponse.headers.get('ETag'), null);
+assert.equal(markdownResponse.headers.get('Content-Length'), null);
+for (const method of ['GET', 'HEAD']) {
+	const missing = await probe('/404', { Accept: 'text/markdown' }, method);
+	assert.equal(missing.status, 404);
+	assert.equal(missing.headers.get('X-Robots-Tag'), 'noindex');
+	assert.match(missing.headers.get('Content-Type'), /^text\/html/);
+}
+for (const path of ['/index-v2', '/index-v2/', '/index-v2.html', '/index-v2.html/']) {
+	const alias = await probe(path + '?utm_source=test', { Accept: 'text/html' });
+	assert.equal(alias.status, 301);
+	assert.equal(alias.headers.get('Location'), 'https://llmcfo.com/?utm_source=test');
+}
+console.log('✅ SEO edge: Markdown negotiation, response metadata, hard 404s and A/B aliases');
