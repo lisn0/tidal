@@ -179,7 +179,7 @@ const AB_PATHS = new Set(['/', '/index.html']);
 // The v2 variant is only ever served by rewriting "/" to this asset. Asking for it
 // directly is a duplicate of "/" (canonical points there), so it redirects instead.
 const AB_V2_ASSET = '/index-v2';
-const AB_V2_DIRECT = new Set(['/index-v2', '/index-v2.html']);
+const AB_V2_DIRECT = new Set(['/index-v2', '/index-v2/', '/index-v2.html', '/index-v2.html/']);
 
 // UA strings we never experiment on: crawlers, AI agents, preview tools.
 const BOT_RE = /bot|crawl|spider|slurp|mediapartners|facebookexternalhit|embedly|quora|pinterest|whatsapp|googlebot|bingbot|duckduckbot|yandex|baidu|applebot|amazonbot|gptbot|claudebot|claude-|oai-searchbot|chatgpt-user|perplexity|mistralai|meta-externalagent|google-extended|preview|lighthouse/i;
@@ -567,6 +567,22 @@ export function buildReleases(data, now = Date.now()) {
 	return { releases, retirements };
 }
 
+// Markdown is opt-in. Honor explicit quality values rather than treating a
+// substring (including q=0) as consent to replace HTML.
+function prefersMarkdown(accept) {
+	const quality = new Map();
+	for (const item of accept.split(',')) {
+		const [media, ...params] = item.split(';').map((part) => part.trim().toLowerCase());
+		if (media !== 'text/markdown' && media !== 'text/html') continue;
+		const weight = params.find((param) => /^q\s*=/.test(param));
+		const raw = weight?.split('=')[1]?.trim();
+		const q = raw === undefined ? 1 : /^(?:0(?:\.\d{0,3})?|1(?:\.0{0,3})?)$/.test(raw) ? Number(raw) : 0;
+		quality.set(media, Math.max(q, quality.get(media) || 0));
+	}
+	const markdown = quality.get('text/markdown') || 0;
+	return markdown > 0 && markdown >= (quality.get('text/html') || 0);
+}
+
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
@@ -623,7 +639,14 @@ export default {
 		}
 
 		// 3. Fetch whatever the static host would serve (also applies _redirects/_headers).
-		const assetResponse = await env.ASSETS.fetch(abRequest);
+		let assetResponse = await env.ASSETS.fetch(abRequest);
+		// The reserved error document is a real 404, even when requested
+		// directly from static assets; do not turn it into indexable Markdown.
+		if (url.pathname === '/404' && assetResponse.status === 200) {
+			const headers = new Headers(assetResponse.headers);
+			headers.set('X-Robots-Tag', 'noindex');
+			assetResponse = new Response(assetResponse.body, { status: 404, headers });
+		}
 
 		// 4. Attach A/B cookie/headers if we ran the experiment on this request.
 		let response = assetResponse;
@@ -664,7 +687,7 @@ export default {
 			return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 		};
 
-		if (request.method !== 'GET' || !/text\/markdown/i.test(accept)) {
+		if (request.method !== 'GET' || !prefersMarkdown(accept)) {
 			return isHtml ? withVaryAccept() : response;
 		}
 
@@ -677,16 +700,16 @@ export default {
 		const html = await response.text();
 		const markdown = htmlToMarkdown(html, url, DEFAULT_TITLE);
 
-		return new Response(markdown, {
-			status: 200,
-			headers: {
-				'Content-Type': 'text/markdown; charset=utf-8',
-				'Content-Signal': CONTENT_SIGNAL,
-				'X-Content-Type-Options': 'nosniff',
-				'Cache-Control': 'public, max-age=0, must-revalidate',
-				'Vary': 'Accept',
-			},
-		});
+		// Keep the response's routing and privacy headers (notably Vary: Cookie
+		// and Set-Cookie) while dropping validators/encodings for the HTML body.
+		const headers = new Headers(response.headers);
+		for (const name of ['Content-Length', 'Content-Encoding', 'Content-Range', 'Accept-Ranges',
+			'ETag', 'Last-Modified', 'Content-MD5', 'Digest', 'Content-Digest', 'Repr-Digest']) headers.delete(name);
+		headers.set('Content-Type', 'text/markdown; charset=utf-8');
+		headers.set('Content-Signal', CONTENT_SIGNAL);
+		headers.set('X-Content-Type-Options', 'nosniff');
+		headers.append('Vary', 'Accept');
+		return new Response(markdown, { status: 200, headers });
 	},
 };
 
