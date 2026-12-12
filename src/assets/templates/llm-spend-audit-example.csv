@@ -1,0 +1,20 @@
+section,metric,value,unit,calculation_or_evidence
+scope,data_status,synthetic,,"Not a customer result or a savings promise"
+baseline,invoice_spend,1200,USD,Illustrative invoice total matched to itemized usage
+baseline,requests,10000,requests,Illustrative baseline requests
+baseline,input_tokens,120000000,tokens,Illustrative baseline input tokens
+baseline,old_input_rate,10,USD per million input tokens,Illustrative previous provider rate
+bridge,current_input_rate,8.75,USD per million input tokens,Illustrative current provider rate
+bridge,baseline_at_current_rate,1050,USD,120 million tokens times current rate 8.75
+bridge,repriced_per_request,0.105,USD per request,1050 divided by 10000
+current,requests,12000,requests,Illustrative current request count
+bridge,no_optimization_at_current_traffic,1260,USD,0.105 times 12000
+current,invoice_spend,1020,USD,Illustrative current invoice matched to itemized usage
+quality,baseline_eval,98,points,Illustrative agreed score
+quality,current_eval,98,points,Illustrative measured score
+result,verified_savings,240,USD,1260 minus 1020
+result,managed_fee_rate,20,percent,Illustrative application of managed fee
+result,managed_fee,48,USD,240 times 20 percent
+result,net_savings,192,USD,240 minus 48
+control,fee_if_only_provider_rate_changed,0,USD,Same old usage mix repriced at current provider rate
+control,fee_if_quality_score_drops_to_94,0,USD,Illustrative quality guard
