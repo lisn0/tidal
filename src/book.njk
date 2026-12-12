@@ -1,27 +1,27 @@
 ---
-dateModified: "2026-10-11"
+dateModified: "2026-12-12"
 layout: "page.njk"
 permalink: "book.html"
 footerLinksHtml: "<a href=\"/privacy\">Privacy</a> · <a href=\"/terms\">Terms</a> · <a href=\"/security\">Security</a>"
 pageHead: |-
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book a free LLM cost audit · LLM CFO</title>
-  <meta name="description" content="A 30-minute call, then a free written audit of your AI spend. What we look at, what access we need, what you get back, and who it isn't for." />
+  <title>Book a Free LLM Spend Audit | LLM CFO</title>
+  <meta name="description" content="A free invoice-first AI spend review for finance teams. See what drives your bill, what can change, and how to verify savings." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://llmcfo.com/book" />
   <!-- Open Graph / social preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://llmcfo.com/book" />
-  <meta property="og:title" content="Book a free LLM cost audit · LLM CFO" />
-  <meta property="og:description" content="A 30-minute call, then a free written audit of your AI spend. What we look at, what access we need, what you get back, and who it isn't for." />
+  <meta property="og:title" content="Book a Free LLM Spend Audit | LLM CFO" />
+  <meta property="og:description" content="A free invoice-first AI spend review for finance teams. See what drives your bill, what can change, and how to verify savings." />
   <meta property="og:image" content="https://llmcfo.com/og.png" />
   <meta property="og:site_name" content="LLM CFO" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@llmcfo" />
-  <meta name="twitter:title" content="Book a free LLM cost audit · LLM CFO" />
-  <meta name="twitter:description" content="A 30-minute call, then a free written audit of your AI spend. What we look at, what access we need, what you get back, and who it isn't for." />
+  <meta name="twitter:title" content="Book a Free LLM Spend Audit | LLM CFO" />
+  <meta name="twitter:description" content="A free invoice-first AI spend review for finance teams. See what drives your bill, what can change, and how to verify savings." />
   <meta name="twitter:image" content="https://llmcfo.com/og.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -32,23 +32,23 @@ pageHead: |-
   <link rel="stylesheet" href="/assets/page.css" />
   <script src="/assets/consent.js" defer></script><script src="/assets/attribution.js" defer></script>
 ---
-  <div class="eye">BOOK A CALL</div>
-  <h1 class="page-title">Book a free <em>cost audit.</em></h1>
+  <div class="eye">FOR FINANCE &amp; PROCUREMENT</div>
+  <h1 class="page-title">Book a free <em>LLM spend audit.</em></h1>
 
-  <p class="lede">Thirty minutes on a call, then a written audit of where your AI spend is actually going. No cost, no commitment, and no software to install. A person does the work and a person presents it back.</p>
+  <p class="lede">Start with a 30-minute call about your provider mix and monthly spend. The free audit is a written spend review you can take to finance or procurement: a reconciled baseline, what is driving the bill, and which savings are worth pursuing. No software or files are required to book.</p>
 
-  <div class="callout"><strong>What you're booking:</strong> a 30-minute call &middot; free &middot; a written audit within 5 business days &middot; read-only access only &middot; nothing to install. <a href="/book/schedule">Pick a time &rarr;</a></div>
+  <div class="callout"><strong>What you're booking:</strong> a free, 30-minute discovery call. Once we receive the exports needed for the audit, we aim to deliver the written review within five business days. <a href="/book/schedule">Choose a 30-minute slot &rarr;</a></div>
 
   <h2>1. What happens</h2>
   <ol>
     <li><strong>The call (30 minutes).</strong> You describe the stack: which providers, roughly what you're spending, and what triggered the question. We tell you on the call whether there is anything worth finding. If there isn't, we say so and you've lost half an hour.</li>
-    <li><strong>The audit (about a week).</strong> We take read-only billing and usage exports and map the spend to the workloads producing it. This is the part almost nobody has done, because the invoice arrives as one line per provider.</li>
+    <li><strong>The audit (about a week).</strong> We reconcile provider invoice totals against itemized usage exports and map spend to workloads where the available metadata allows.</li>
     <li><strong>The readout (30 minutes).</strong> A written document plus a call to walk it through: where the money goes, which workloads drive it, what the realistic savings are, and what it would take to get them. It's yours whether or not you work with us after.</li>
   </ol>
 
   <h2>2. What we need from you</h2>
   <ul>
-    <li><strong>Provider invoices or usage exports</strong> for the last 3 months, from whichever of OpenAI, Anthropic, AWS Bedrock, Google Vertex AI, or Azure OpenAI you use.</li>
+    <li><strong>Itemized usage exports and provider invoices</strong> for the last three months, where available. We use the exports to attribute usage and the invoices to check what was billed.</li>
     <li><strong>Gateway or proxy logs</strong> if you have them (LiteLLM, Helicone, Langfuse, OpenRouter, or your own). Aggregated metadata only. If you don't have a gateway, that is itself part of the finding.</li>
     <li><strong>A 10-minute description of your top workflows</strong> so token counts can be attributed to something a finance team recognizes.</li>
   </ul>
@@ -56,11 +56,13 @@ pageHead: |-
 
   <h2>3. What you get back</h2>
   <ul>
-    <li>Spend broken down by model, workload, and team, rather than one line per provider.</li>
+    <li>A baseline reconciled to the provider invoices, with gaps called out. Model, workload, and team breakdowns depend on the exports and tags available.</li>
     <li>The specific drivers: retries, oversized context, the wrong model on a cheap task, uncached repeats, agent loops nobody is watching.</li>
-    <li>A ranked savings list with an estimated figure and an effort cost against each item.</li>
-    <li>A baseline you can re-measure against later, so a future spike has something to be compared to.</li>
+    <li>A ranked list of savings opportunities with estimated impact and implementation effort, separate from savings we have verified.</li>
+    <li>The inputs and assumptions finance can use to repeat the measurement.</li>
   </ul>
+
+  <p>The audit is free. If you choose a managed engagement, the fee is 20% of verified savings. We adjust for changes in usage and exclude provider price cuts from our fee. See <a href="/methodology">how we measure savings</a> and <a href="/pricing">what the fee includes</a>.</p>
 
   <h2>4. Who this isn't for</h2>
   <p>We'd rather say this before the call than during it.</p>
@@ -84,6 +86,6 @@ pageHead: |-
   <h3>Who is on the call?</h3>
   <p>The person doing the audit. There is no separate sales stage to get past.</p>
 
-  <div class="callout"><strong>Ready?</strong> <a href="/book/schedule">Pick a time &rarr;</a> Or email <a href="mailto:hello@llmcfo.com">hello@llmcfo.com</a> with your monthly spend and providers and we'll tell you whether a call is worth it.</div>
+  <div class="callout"><strong>Ready?</strong> <a href="/book/schedule">Choose a 30-minute slot &rarr;</a> Or email <a href="mailto:hello@llmcfo.com">hello@llmcfo.com</a> with your monthly spend and providers and we'll tell you whether a call is worth it.</div>
 
   <a class="back" href="/">← Back to llmcfo.com</a>
