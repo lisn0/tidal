@@ -1,0 +1,55 @@
+---
+dateModified: "2026-12-12"
+layout: "page.njk"
+permalink: "sample-spend-review.html"
+footerLinksHtml: "<a href=\"/privacy\">Privacy</a> · <a href=\"/terms\">Terms</a> · <a href=\"/security\">Security</a>"
+pageHead: |-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Spend Audit Example: A Sample Invoice Reconciliation | LLM CFO</title>
+  <meta name="description" content="A synthetic LLM spend review for finance teams. See how invoice totals, usage, rate changes and quality checks determine verified savings. Download the sample CSV." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://llmcfo.com/sample-spend-review" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://llmcfo.com/sample-spend-review" />
+  <meta property="og:title" content="LLM Spend Audit Example: A Sample Invoice Reconciliation | LLM CFO" />
+  <meta property="og:description" content="A synthetic LLM spend review for finance teams. See how invoice totals, usage, rate changes and quality checks determine verified savings. Download the sample CSV." />
+  <meta property="og:image" content="https://llmcfo.com/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LLM Spend Audit Example: A Sample Invoice Reconciliation | LLM CFO" />
+  <meta name="twitter:description" content="A synthetic LLM spend review for finance teams. See how invoice totals, usage, rate changes and quality checks determine verified savings. Download the sample CSV." />
+  <meta name="twitter:image" content="https://llmcfo.com/og.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/assets/page.css" />
+  <script src="/assets/consent.js" defer></script><script src="/assets/attribution.js" defer></script>
+---
+  <div class="eye">SAMPLE DELIVERABLE · SYNTHETIC DATA</div>
+  <h1 class="page-title">LLM spend audit <em>example.</em></h1>
+  <p class="lede">Here is a sample finance readout for one LLM workload. It shows the original bill, what the same workload would cost at the new rate and volume, and how the difference becomes a verified savings line.</p>
+  <div class="callout"><strong>Illustrative only.</strong> The invoices, usage, rates and quality scores below are synthetic. This is not a customer case study, a promise of savings, or a quote.</div>
+  <p><a href="/assets/templates/llm-spend-audit-example.csv" download>Download the sample reconciliation CSV &darr;</a> · No email required.</p>
+
+  <h2>1. Tie spend to the bills</h2>
+  <p>The baseline invoice was $1,200 across 10,000 requests. The current invoice was $1,020 across 12,000 requests. Itemized usage exports match the two invoice totals in this example. In a real audit, unresolved discrepancies and unallocated costs are called out instead of being assigned to a team without evidence.</p>
+  <table>
+    <caption>Synthetic bridge from the locked baseline to the current invoice</caption>
+    <thead><tr><th scope="col">Step</th><th scope="col">Amount</th><th scope="col">Why it changes</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Original baseline bill</th><td>$1,200</td><td>10,000 requests at the old provider rate</td></tr>
+      <tr><th scope="row">Baseline at today's rates</th><td>$1,050</td><td>Same old usage, repriced at the new rate; the $150 provider price cut is not savings delivered by the optimizations</td></tr>
+      <tr><th scope="row">What the current workload would cost without optimization</th><td>$1,260</td><td>$0.105 per baseline request × 12,000 current requests</td></tr>
+      <tr><th scope="row">Actual current invoice</th><td>$1,020</td><td>Reconciled current spend for the same workload</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Separate verified savings from a smaller bill</h2>
+  <p>The raw invoices differ by $180. The reconciled comparison is $1,260 without optimization versus $1,020 on the actual invoice, so the eligible savings are <strong>$240</strong>. With the <a href="/pricing">20% managed-engagement fee</a>, the fee is <strong>$48</strong> and the net savings are <strong>$192</strong>. The spend audit itself is free.</p>
+  <p>Two controls matter. At the new provider rate with no efficiency change, the current invoice would have been $1,260, and the fee would be $0. If the agreed quality score had fallen from 98 to 94 instead of holding at 98, this example would also produce a $0 fee. The <a href="/methodology">measurement method</a> explains when a workflow qualifies.</p>
+
+  <h2>3. What goes in the finance file</h2>
+  <ul>
+    <li><strong>Evidence:</strong> two provider invoices, usage exports, the date and source of each rate, and the agreed quality check.</li>
+    <li><strong>Open items:</strong> unexplained differences, missing ownership tags, credits, or billing adjustments that could change the result.</li>
+    <li><strong>Decision:</strong> finance confirms the amounts, engineering confirms the usage explanation, and the team agrees what to keep measuring next month.</li>
+  </ul>
+  <div class="callout"><strong>Have a bill of your own to explain?</strong> <a href="/book">Request a free LLM spend audit &rarr;</a></div>
